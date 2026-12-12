@@ -14,11 +14,12 @@ elections_tse(
   export = FALSE,
   temp = TRUE,
   data_table = FALSE,
-  readme_pdf = FALSE
+  readme_pdf = FALSE,
+  type_finances = "revenues"
 )
 }
 \arguments{
-\item{year}{Election year. Valid options are 1998, 2002, 2006, 2010, 2014, 2018, and 2022 for federal elections; and 1996, 2000, 2004, 2008, 2012, 2016, 2020, and 2024 for municipal elections.}
+\item{year}{Election year. Election year, ranging from 1996 to 2024 in 2-year intervals (even years). Federal elections occur every four years from 1998 to 2026, and municipal elections occur every four years from 1996 to 2024.}
 
 \item{type}{Requested data type. Valid options are:
 
@@ -35,7 +36,11 @@ The \code{elections_tse()} function supports the following types of data downloa
 * \code{vote_section}: Downloads data on candidate electoral results in elections in Brazil by electoral section.
 * \code{voter_profile_by_section}: Downloads data on the voters' profile by vote section.
 * \code{voter_profile}: Downloads data on the voters' profile.
-* \code{social_media}: Downloads data on the candidates' links to social media in federal elections.}
+* \code{social_media}: Downloads data on the candidates' links to social media in federal elections.
+* \code{electoral_violations}: Download data on electoral violations in Brazil.
+* \code{polls}: Download data on electoral polls in Brazil
+* \code{poll_sponsors}: Download data on electoral poll sponsors in Brazil
+* \code{campaign_finances}: Downloads data on campaign finances in Brazil. When this option is selected, the \code{type_finances} argument is required and must be set to one of the following options: \code{"revenues"}, \code{"original_donors"}, \code{"contracted_expenses"}, or \code{"paid_expenses"}.}
 
 \item{uf}{Federation Unit acronym (\code{character}). In federal elections to obtain information about the president's position, insert the character "BR" in the parameter}
 
@@ -55,6 +60,11 @@ when \code{ascii = TRUE}.}
 \item{data_table}{should the returned object be a data.table? Defaults to FALSE.}
 
 \item{readme_pdf}{should the original README file be saved as a PDF in the working directory? Defaults to FALSE.}
+
+\item{type_finances}{Character. When \code{type = "campaign_finances"} is
+selected, this argument is required and must be set to one of the following
+options: \code{"revenues"}, \code{"original_donors"},
+\code{"contracted_expenses"}, or \code{"paid_expenses"}.}
 }
 \value{
 The \code{elections_tse()} function returns a \code{data.frame} with the requested electoral data.

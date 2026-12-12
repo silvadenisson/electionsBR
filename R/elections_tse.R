@@ -4,7 +4,7 @@
 #'
 #' @note For elections prior to 2002, some information may be incomplete. For the 2014 and 2018 elections, additional columns are available. It is also important to note that in recent years, the TSE has changed the format of some data files, using CSV format with a header.
 #'
-#' @param year Election year. Valid options are 1998, 2002, 2006, 2010, 2014, 2018, and 2022 for federal elections; and 1996, 2000, 2004, 2008, 2012, 2016, 2020, and 2024 for municipal elections.
+#' @param year Election year. Election year, ranging from 1996 to 2024 in 2-year intervals (even years). Federal elections occur every four years from 1998 to 2026, and municipal elections occur every four years from 1996 to 2024.
 #' 
 #' @return The \code{elections_tse()} function returns a \code{data.frame} with the requested electoral data.
 #' 
@@ -24,7 +24,11 @@
 #' * \code{voter_profile_by_section}: Downloads data on the voters' profile by vote section.
 #' * \code{voter_profile}: Downloads data on the voters' profile.
 #' * \code{social_media}: Downloads data on the candidates' links to social media in federal elections.
-#' 
+#' * \code{electoral_violations}: Download data on electoral violations in Brazil.
+#' * \code{polls}: Download data on electoral polls in Brazil
+#' * \code{poll_sponsors}: Download data on electoral poll sponsors in Brazil
+#' * \code{campaign_finances}: Downloads data on campaign finances in Brazil. When this option is selected, the \code{type_finances} argument is required and must be set to one of the following options: \code{"revenues"}, \code{"original_donors"}, \code{"contracted_expenses"}, or \code{"paid_expenses"}. 
+#'
 #' @param uf Federation Unit acronym (\code{character}). In federal elections to obtain information about the president's position, insert the character "BR" in the parameter 
 #' 
 #' @param br_archive In the TSE's data repository, some results can be obtained for the whole country by loading a single
@@ -44,6 +48,11 @@
 #' 
 #' @param readme_pdf should the original README file be saved as a PDF in the working directory? Defaults to FALSE.
 #'
+#' @param type_finances Character. When \code{type = "campaign_finances"} is
+#'   selected, this argument is required and must be set to one of the following
+#'   options: \code{"revenues"}, \code{"original_donors"},
+#'   \code{"contracted_expenses"}, or \code{"paid_expenses"}.
+#'   
 #' @details If export is set to \code{TRUE}, the downloaded data is saved as .dta and .sav
 #'  files in the current directory.
 #'
@@ -64,7 +73,8 @@ elections_tse <- function(year, type,
                           uf = "all", br_archive = FALSE,
                           ascii = FALSE, encoding = "latin1", 
                           export = FALSE, temp = TRUE, 
-                          data_table = FALSE, readme_pdf = FALSE){
+                          data_table = FALSE, readme_pdf = FALSE,
+                          type_finances = "revenues"){
   
   # test type
   test_type(type)
@@ -171,6 +181,33 @@ elections_tse <- function(year, type,
                             temp,
                             readme_pdf)
       
+    } else if(type == "electoral_violations"){
+      
+      banco <- electoral_violations(year,
+                                    encoding,
+                                    temp,
+                                    readme_pdf)
+    } else if(type == "polls"){
+      
+      banco <- polls(year,
+                     encoding,
+                     temp,
+                     readme_pdf)
+      
+    } else if(type == "poll_sponsors"){
+      
+      banco <- poll_sponsors(year,
+                             encoding,
+                             temp,
+                             readme_pdf)
+      
+    } else if(type == "campaign_finances"){
+      
+       banco <- campaign_finances(year = year,
+                                  encoding= encoding,
+                                  type_finances = type_finances,
+                                  temp = temp,
+                                  readme_pdf = readme_pdf)
     }
   
   # for data.table

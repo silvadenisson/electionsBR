@@ -131,8 +131,15 @@ parties_br <- function(year) {
                 "PP", "PDT", "PODE", "CIDADANIA", "PT", "PSD", "PSOL", "PC do B", 
                 "PRD", "DC", "PV", "REDE", "PSB", "AGIR", "NOVO", "AVANTE", "PMB", 
                 "PCO", "UP", "MOBILIZA", "PRTB", "PSTU", "PCB")
+    
+  } else if(year == 2026){
+    
+    result <- c("PSD", "PODE", "REPUBLICANOS", "PP", "NOVO", "PL", "PSDB",        
+                "DEMOCRATA", "CIDADANIA", "PSB", "PT", "MDB", "PDT", "PSOL",         
+                "PRD", "UNIAO", "PCDOB", "AGIR", "REDE", "SOLIDARIEDADE", "PV",          
+                "AVANTE", "DC", "PCB", "UP", "MISSAO", "PSTU", "MOBILIZA",     
+                "PCO", "PRTB")
   }
-
 
   return(result)
 }
@@ -143,7 +150,7 @@ parties_br <- function(year) {
 juntaDados <- function(uf, encoding, br_archive){
   
   if(uf == "ALL"){
-    uf <- uf[uf != "BR"]
+    uf <- uf[uf != "BRASIL"]
   } else if(uf == "BR"){
     br_archive <- TRUE
   }
@@ -158,11 +165,11 @@ juntaDados <- function(uf, encoding, br_archive){
    
    if(!br_archive){
      
-     archive <- archive[grepl("BR", archive) == FALSE]
+     archive <- archive[grepl("BRASIL", archive) == FALSE]
      
    } else {
      
-     archive <- archive[grepl("BR\\.|BRASIL", archive) == TRUE]
+     archive <- archive[grepl("BRASIL", archive) == TRUE]
    }
 
  
@@ -185,6 +192,72 @@ juntaDados <- function(uf, encoding, br_archive){
 
 }
 
+juntaDadosAccounts <- function(uf, encoding, br_archive = FALSE, type_finances = "revenues") {
+  
+  prefix <- switch(
+    type_finances,
+    "revenues"            = "^receitas_candidatos_\\d{4}_",
+    "original_donors"     = "^receitas_candidatos_doador_originario_\\d{4}_",
+    "contracted_expenses" = "^despesas_contratadas_candidatos_\\d{4}_",
+    "paid_expenses"       = "^despesas_pagas_candidatos_\\d{4}_"
+  )
+  
+  all_files <- list.files(pattern = "\\.(csv|txt)$", recursive = TRUE, ignore.case = TRUE)
+  
+  # 1. Filtra primeiro pelo tipo de conta (receitas, despesas, etc.)
+  archive <- all_files[grepl(prefix, basename(all_files), ignore.case = TRUE)]
+  
+  # 2. Filtra pela UF (incluindo "." que é o retorno padrão de test_uf("all"))
+  uf_clean <- toupper(trimws(uf))
+  
+  if (length(uf_clean) == 1 && uf_clean %in% c("ALL", ".", "")) {
+    archive <- archive[grepl("_[A-Z]{2}\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  } else if (length(uf_clean) == 1 && uf_clean == "BR") {
+    br_archive <- TRUE
+    archive <- archive[grepl("_BR\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  } else if (length(uf_clean) == 1 && uf_clean == "BRASIL") {
+    br_archive <- TRUE
+    archive <- archive[grepl("_BRASIL\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  } else {
+    uf_pattern <- paste0("_(", paste(uf_clean, collapse = "|"), ")\\.(csv|txt)$")
+    archive <- archive[grepl(uf_pattern, basename(archive), ignore.case = TRUE)]
+  }
+  
+  # 3. Remove o consolidado _BRASIL.csv se br_archive = FALSE
+  if (!br_archive) {
+    archive <- archive[!grepl("_BRASIL\\.(csv|txt)$", basename(archive), ignore.case = TRUE)]
+  }
+  
+  # 4. Filtra arquivos vazios (> 200 bytes)
+  if (length(archive) > 0) {
+    archive <- archive[file.info(archive)$size > 200]
+  }
+  
+  if (length(archive) == 0) {
+    stop(
+      sprintf(
+        "No data files found. Debug -> uf: [%s] | prefix: [%s] | total_csvs: %d",
+        paste(uf_clean, collapse = ","), prefix, length(all_files)
+      ),
+      call. = FALSE
+    )
+  }
+  
+  lapply(archive, function(x) tryCatch(
+    suppressWarnings(readr::read_delim(
+      x,
+      col_names = TRUE,
+      delim = ";",
+      locale = readr::locale(encoding = encoding),
+      col_types = readr::cols(.default = readr::col_character()),
+      progress = FALSE,
+      escape_double = FALSE
+    )),
+    error = function(e) NULL
+  )) %>%
+    data.table::rbindlist(fill = TRUE) %>%
+    dplyr::as_tibble()
+}
 
 # Converts electoral data from Latin-1 to ASCII
 #' @import dplyr
@@ -235,7 +308,12 @@ test_type <- function(type){
                                                             "vote_section",
                                                             "voter_profile_by_section",
                                                             "voter_profile",
-                                                            "social_media")) stop("Invalid input. Please, check the documentation and try again.")
+                                                            "social_media",
+                                                            "electoral_violations",
+                                                            "polls",
+                                                            "poll_sponsors",
+                                                            "campaign_finances"
+                                                            )) stop("Invalid input. Please, check the documentation and try again.")
 }
 
 

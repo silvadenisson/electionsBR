@@ -7,11 +7,11 @@
 parties_br(year)
 }
 \arguments{
-\item{year}{Election year (\code{integer}). For this function, only from 1994 to 2022
+\item{year}{Election year (\code{integer}). For this function, only from 1994 to 2026
 are available.}
 }
 \description{
-The character vector includes only parties that ran in elections from 1994 to 2022.
+The character vector includes only parties that ran in elections from 1994 to 2026.
 }
 \examples{
 \dontrun{
