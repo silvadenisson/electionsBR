@@ -1,20 +1,20 @@
-This a minor update to the package. It updates code and documentation to add 2024 as a valid year for the functions.
+## R CMD check results
+
+0 errors | 0 warnings | 0 notes
 
 ## Test environments
 
-* Fedora 40 (R 4.4.1), personal computer
-* macOS 13.7 (R 4.4.1), personal computer
-* Ubuntu 22.04.5 (release and devel), using GitHub Actions
-* macOS-latest (release), using GitHub Actions
-* Windows (release), using GitHub Actions
-* Windows Server 2012 R2 x64 (4.4.2 Patched), using Appveyor
-* Win-builder (release and devel)
-* R-hub (Windows Server, Ubuntu, Fedora)
+* local macOS install, R 4.x.x
+* win-builder (devel, R 2026-12-10 r91053 ucrt)
+* win-builder (release, R 4.6.2)
 
-## R CMD check results
+## Summary of changes
 
-0 errors | 0 warnings | 0 note
+* Added `campaign_finances()`, `polls()`, `poll_sponsors()`, and `electoral_violations()` to download and clean TSE datasets.
+* Updated `elections_tse()` with the `type_finances` parameter and support for the new functions.
+* Extended election year coverage up to 2026.
+* Updated `inst/CITATION` and fixed outdated URLs in documentation and vignettes.
 
 ## Reverse dependencies
 
-There are no reverse dependencies for this package.
+All changes are additive (new functions) and preserve backward compatibility for existing functions; no reverse dependencies are broken.
