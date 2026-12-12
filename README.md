@@ -8,7 +8,7 @@
 
 > 8 years in and over 44,000+ downloads!
 
-`electionsBR` provides a comprehensive set of functions for effortlessly retrieving and cleaning Brazilian electoral data from the Brazilian Superior Electoral Court (TSE). The package allows you to access several datasets on local and federal elections for various positions, including city councilors, mayors, state deputies, federal deputies, governors, and presidents, as well as data on voters' profiles, candidates' social media, and personal financial disclosures. The package also provides an alternative API to download data from the [CEPESP Data](https://cepespdata.io/) project. 
+`electionsBR` provides a comprehensive set of functions for effortlessly retrieving and cleaning Brazilian electoral data from the Brazilian Superior Electoral Court (TSE). The package allows you to access several datasets on local and federal elections for various positions, including city councilors, mayors, state deputies, federal deputies, governors, and presidents, as well as data on voters' profiles, candidates' social media, and personal financial disclosures. 
 
 
 ## Installation
@@ -42,7 +42,7 @@ For some data types in presidential elections, TSE provides results in a single 
 df <- elections_tse(year = 2022, type = "vote_mun_zone", br_archive = TRUE)
 ```
 
-Export Brazilian electoral data to [Stata](https://www.stata.com/) and [SPSS](https://www.ibm.com/spss) formats by setting the `export` optional argument to `TRUE` (the data will be saved in your working directory):
+Export Brazilian electoral data to [Stata](https://www.stata.com/) and [SPSS](https://www.ibm.com/products/spss) formats by setting the `export` optional argument to `TRUE` (the data will be saved in your working directory):
 
 
 ``` {.r}
@@ -75,24 +75,11 @@ The `elections_tse` function allows you to download the following data (by setti
 | `vote_section`            | Downloads data on candidate electoral results in elections in Brazil by electoral section.           |
 | `voter_profile_by_section`| Downloads data on the voters' profile by vote section.                                               |
 | `voter_profile`           | Downloads data on the voters' profile.                                                               |
-| `social_media`            | Downloads data on the candidates' links to social media in federal elections.                        |
-
-
-## CEPESP Data Integration
-
-The package also provides an alternative API for downloading data from the [CEPESP Data](https://cepespdata.io/) project, including information on candidates, electoral results, and voters' profiles. To download data on candidates in the 2018 presidential election, simply use the following code:
-
-``` {.r}
-library(electionsBR)
-df <- elections_cepesp(year = 2018, type = "candidate", position = "President")
-```
-
-Valid `type` and `position` arguments are:
-
-| `type`                  | `position` |
-|---------------------------|------------------------------------------------------------------------------------------------------|
-| `candidate`, `vote`               | `President`, `Governor`, `Senator`, `Federal Deputy`, `State Deputy`                      |
-
+| `social_media`            | Downloads data on the candidates' links to social media in federal elections.
+| `electoral_violations`    | Download data on electoral violations in Brazil.
+| `polls`                   | Download data on electoral polls in Brazil.
+| `poll_sponsors`           | Download data on electoral poll sponsors in Brazil.
+| `campaign_finances`.      | Downloads data on campaign finances in Brazil. 
 
 ## Citation
 

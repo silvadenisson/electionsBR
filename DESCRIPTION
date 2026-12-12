@@ -22,7 +22,6 @@ Imports:
     haven (>= 1.0.0),
     readr,
     httr,
-    curl,
     osfr
 Encoding: UTF-8
 URL: https://electionsbr.com/novo/
