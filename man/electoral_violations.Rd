@@ -21,16 +21,18 @@ intervals (even years). Federal elections occur every four years from
 
 \item{uf}{Federation Unit acronym (\code{character vector}).}
 
-\item{br_archive}{In the TSE's data repository, some results can be obtained for the whole country by loading a single
-within a single file by setting this argument to \code{TRUE} (may not work in for some elections and, in 
-other, it recovers only electoral data for presidential elections, absent in other files).}
+\item{br_archive}{In the TSE's data repository, some results can be obtained
+for the whole country by loading a single file by setting this argument to
+\code{TRUE} (may not work for some elections and, in others, it recovers
+only electoral data for presidential elections, absent in other files).}
 
-\item{encoding}{Data original encoding (defaults to 'Latin-1'). This can be changed to avoid errors
-when \code{ascii = TRUE}.}
+\item{encoding}{Data original encoding (defaults to \code{'latin1'}). This
+can be changed to avoid errors when \code{ascii = TRUE}.}
 
-\item{temp}{(\code{logical}). If \code{TRUE}, keep the temporary compressed file for future use (recommended)}
+\item{temp}{(\code{logical}). If \code{TRUE}, keep the temporary compressed
+file for future use (recommended).}
 
-\item{readme_pdf}{original readme}
+\item{readme_pdf}{Original readme (\code{logical}).}
 }
 \value{
 \code{electoral_violations()} returns a \code{data.frame}.
@@ -38,10 +40,6 @@ when \code{ascii = TRUE}.}
 \description{
 \code{electoral_violations()} downloads and cleans data on reported electoral
 violations submitted to Brazil's Superior Electoral Court (TSE).
-}
-\details{
-If export is set to \code{TRUE}, the downloaded data is saved as .dta and .sav
- files in the current directory.
 }
 \examples{
 \dontrun{

@@ -7,23 +7,21 @@
 #'   intervals (even years). Federal elections occur every four years from
 #'   2014 to 2026, and municipal elections occur every four years from 2016 to
 #'   2024.
-#'   
+#'
 #' @param uf Federation Unit acronym (\code{character vector}).
-#' 
-#' @param br_archive In the TSE's data repository, some results can be obtained for the whole country by loading a single
-#' within a single file by setting this argument to \code{TRUE} (may not work in for some elections and, in 
-#' other, it recovers only electoral data for presidential elections, absent in other files).
 #'
+#' @param br_archive In the TSE's data repository, some results can be obtained
+#'   for the whole country by loading a single file by setting this argument to
+#'   \code{TRUE} (may not work for some elections and, in others, it recovers
+#'   only electoral data for presidential elections, absent in other files).
 #'
-#' @param encoding Data original encoding (defaults to 'Latin-1'). This can be changed to avoid errors
-#' when \code{ascii = TRUE}.
-#'  
-#' @param temp (\code{logical}). If \code{TRUE}, keep the temporary compressed file for future use (recommended)
-#' 
-#' @param readme_pdf original readme
+#' @param encoding Data original encoding (defaults to \code{'latin1'}). This
+#'   can be changed to avoid errors when \code{ascii = TRUE}.
 #'
-#' @details If export is set to \code{TRUE}, the downloaded data is saved as .dta and .sav
-#'  files in the current directory.
+#' @param temp (\code{logical}). If \code{TRUE}, keep the temporary compressed
+#'   file for future use (recommended).
+#'
+#' @param readme_pdf Original readme (\code{logical}).
 #'
 #' @return \code{electoral_violations()} returns a \code{data.frame}.
 #'
@@ -33,12 +31,11 @@
 #' \dontrun{
 #' df <- electoral_violations(2026)
 #' }
-
 electoral_violations <- function(year, uf = "all",
-                                  br_archive = FALSE, 
-                                  encoding = "latin1", 
-                                  temp = TRUE,
-                              readme_pdf = FALSE){
+                                 br_archive = FALSE,
+                                 encoding = "latin1",
+                                 temp = TRUE,
+                                 readme_pdf = FALSE) {
   
   # Input tests
   test_encoding(encoding)
@@ -46,31 +43,29 @@ electoral_violations <- function(year, uf = "all",
   uf <- test_uf(uf)
   test_br(br_archive)
   
-  if(year < 2014) stop("Not disponible. Please, only from 2014.\n")
-    
-  filenames  <- paste0("denuncia_", year, ".zip")
+  if (year < 2014) stop("Not disponible. Please, only from 2014.\n")
+  
+  filenames <- paste0("denuncia_", year, ".zip")
   dados <- paste0(file.path(tempdir()), filenames)
-  url <- "h: https://cdn.tse.jus.br/estatistica/sead/odsele/denuncia/%s"
+  url <- "https://cdn.tse.jus.br/estatistica/sead/odsele/denuncia/%s"
   
   # Downloads the data
   download_unzip(url, dados, filenames, year)
   
-  # remover temp file
-  if(temp == FALSE){
+  # Remove temp file
+  if (temp == FALSE) {
     unlink(dados)
   }
-    
-    # Cleans the data
-    setwd(as.character(year))
-    banco <- juntaDados(uf, encoding, br_archive)
-    setwd("..")
-    if(readme_pdf){
-      file.rename(paste0(year ,"/leiame.pdf"), paste0("readme_denuncia_", year,".pdf"))
-    }
-    unlink(as.character(year), recursive = T)
-    
-    message("Done.\n")
-    return(banco)
-} 
-
   
+  # Cleans the data
+  setwd(as.character(year))
+  banco <- juntaDados(uf, encoding, br_archive, col_types = readr::cols(.default = "c"))
+  setwd("..")
+  if (readme_pdf) {
+    file.rename(paste0(year, "/leiame.pdf"), paste0("readme_denuncia_", year, ".pdf"))
+  }
+  unlink(as.character(year), recursive = TRUE)
+  
+  message("Done.\n")
+  return(banco)
+}

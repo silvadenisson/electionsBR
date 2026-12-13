@@ -146,52 +146,43 @@ parties_br <- function(year) {
 
 
 # Reads and rbinds multiple data.frames in the same directory
-#' @import dplyr
-juntaDados <- function(uf, encoding, br_archive){
+juntaDados <- function(uf, encoding, br_archive, col_types = readr::cols()){
   
   if(uf == "ALL"){
     uf <- uf[uf != "BRASIL"]
   } else if(uf == "BR"){
     br_archive <- TRUE
   }
-
+  
   archive <- Sys.glob("*")[grepl(".pdf", Sys.glob("*")) == FALSE] %>%
     .[grepl("desktop\\.ini", ., ignore.case = TRUE) == FALSE] %>% 
     .[grepl(uf, .)] %>%
     file.info() %>%
     .[.$size > 200, ] %>%
     row.names()
-   
-   
-   if(!br_archive){
-     
-     archive <- archive[grepl("BRASIL", archive) == FALSE]
-     
-   } else {
-     
-     archive <- archive[grepl("BRASIL", archive) == TRUE]
-   }
-
- 
-   
-   if(grepl(".csv", archive[1])){
-     test_col_names <- TRUE
-   }else{
-     test_col_names <- FALSE
-   }
-   
-   lapply(archive, function(x) tryCatch(
-     suppressWarnings(readr::read_delim(x, col_names = test_col_names, 
-                                        delim = ";",
-                                        locale = readr::locale(encoding = encoding), 
-                                        col_types = readr::cols(), progress = F,
-                                        escape_double = F)), 
-     error = function(e) NULL)) %>%
-     data.table::rbindlist() %>%
-     dplyr::as_tibble()
-
+  
+  if(!br_archive){
+    archive <- archive[grepl("BRASIL", archive) == FALSE]
+  } else {
+    archive <- archive[grepl("BRASIL", archive) == TRUE]
+  }
+  
+  if(grepl(".csv", archive[1])){
+    test_col_names <- TRUE
+  } else {
+    test_col_names <- FALSE
+  }
+  
+  lapply(archive, function(x) tryCatch(
+    suppressWarnings(readr::read_delim(x, col_names = test_col_names, 
+                                       delim = ";",
+                                       locale = readr::locale(encoding = encoding), 
+                                       col_types = col_types, progress = F,
+                                       escape_double = F)), 
+    error = function(e) NULL)) %>%
+    data.table::rbindlist(fill = TRUE) %>%
+    dplyr::as_tibble()
 }
-
 juntaDadosAccounts <- function(uf, encoding, br_archive = FALSE, type_finances = "revenues") {
   
   prefix <- switch(

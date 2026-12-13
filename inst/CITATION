@@ -10,5 +10,5 @@ bibentry(
         "electionsBR: R functions to download and clean Brazilian electoral data.",
         "URL: http://electionsbr.com/novo/"),
     encoding = "UTF-8",
-    doi     = "10.5281/zenodo.15690721"
+    doi     = "10.32614/CRAN.package.electionsBR"
 )

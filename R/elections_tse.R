@@ -183,27 +183,35 @@ elections_tse <- function(year, type,
       
     } else if(type == "electoral_violations"){
       
-      banco <- electoral_violations(year,
-                                    encoding,
-                                    temp,
-                                    readme_pdf)
+      banco <- electoral_violations(year = year,
+                                    uf = uf, 
+                                    br_archive = br_archive,
+                                    encoding= encoding,
+                                    temp = temp,
+                                    readme_pdf = readme_pdf)
     } else if(type == "polls"){
       
-      banco <- polls(year,
-                     encoding,
-                     temp,
-                     readme_pdf)
+      banco <- polls(year = year,
+                     uf = uf, 
+                     br_archive = br_archive,
+                     encoding= encoding,
+                     temp = temp,
+                     readme_pdf = readme_pdf)
       
     } else if(type == "poll_sponsors"){
       
-      banco <- poll_sponsors(year,
-                             encoding,
-                             temp,
-                             readme_pdf)
+      banco <- poll_sponsors(year = year,
+                             uf = uf, 
+                             br_archive = br_archive,
+                             encoding= encoding,
+                             temp = temp,
+                             readme_pdf = readme_pdf)
       
     } else if(type == "campaign_finances"){
       
        banco <- campaign_finances(year = year,
+                                  uf = uf, 
+                                  br_archive = br_archive,
                                   encoding= encoding,
                                   type_finances = type_finances,
                                   temp = temp,

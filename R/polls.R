@@ -50,7 +50,7 @@ polls <- function(year, uf = "all",
     
   filenames  <- paste0("pesquisa_eleitoral_", year, ".zip")
   dados <- paste0(file.path(tempdir()), filenames)
-  url <- "h: https://cdn.tse.jus.br/estatistica/sead/odsele/pesquisa_eleitoral/%s"
+  url <- "https://cdn.tse.jus.br/estatistica/sead/odsele/pesquisa_eleitoral/%s"
   
   # Downloads the data
   download_unzip(url, dados, filenames, year)

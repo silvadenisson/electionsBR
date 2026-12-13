@@ -30,7 +30,6 @@
 #'
 #' @import utils
 #' @importFrom magrittr "%>%"
-#' @export
 #' @examples
 #' \dontrun{
 #' df <- campaign_finances(2026, type = "revenues", uf = "SP")
