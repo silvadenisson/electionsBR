@@ -12,8 +12,12 @@ reference:
     These are the main workhorse functions for retrieving data from the TSE and Cepesp data repositories.
   contents: 
   - elections_tse
-  - elections_cepesp
   - elections_rda
+  - campaign_finances
+  - elections_osf
+  - electoral_violations
+  - poll_sponsors
+  - polls
 - title: "Electoral results"
   desc: "Functions to retrieve electoral results from the TSE data repository."
   contents:
@@ -45,4 +49,7 @@ reference:
   contents:
   - ends_with("_fed")
   - ends_with("_local")
+- title: "Internal & Compatibility"
+  contents:
+  - compatibility_code
 
